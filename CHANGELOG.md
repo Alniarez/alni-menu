@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7
+
+- Basic and Panel themes fix
+
 ## 1.0.6
 
 - Updated UI library (AlnUI 4)

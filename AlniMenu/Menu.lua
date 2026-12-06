@@ -2083,12 +2083,18 @@ function DoLayout()
     local theme = menu:GetTheme()
     local cornerX = theme == "basic" or theme == "panel"
     local showX = theme == "basic" or editing or not hasReturn
-    menu.closeX:SetShown(showX)
-    menu.closeX:ClearAllPoints()
-    if cornerX then
-        menu.closeX:SetPoint("TOPRIGHT", 1, 0)
+    local closeX = menu.closeX
+    closeX:SetShown(showX)
+    closeX.alnSize = closeX.alnSize or { closeX:GetSize() }
+    closeX:SetSize(unpack(closeX.alnSize))
+    closeX:ClearAllPoints()
+    if cornerX and UIPanelCloseButtonDefaultAnchorsMixin then
+        -- where the client puts a panel's close button, as AlnUI's dialogs do
+        UIPanelCloseButtonDefaultAnchorsMixin.OnLoad(closeX)
+    elseif cornerX then
+        closeX:SetPoint("TOPRIGHT", 1, 0)
     else
-        menu.closeX:SetPoint("TOPRIGHT", -6, -6)
+        closeX:SetPoint("TOPRIGHT", -6, -6)
     end
     -- Blizzard Menu button: when the menu has none, and while editing
     menu.blizz:SetShown(editing or not hasBlizzard)

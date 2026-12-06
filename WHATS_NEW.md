@@ -1,1 +1,1 @@
-- Legacy button (Forever)
+- Basic and Panel themes fix
