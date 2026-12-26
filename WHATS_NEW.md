@@ -1,1 +1,1 @@
-- Basic and Panel themes fix
+- TOC update

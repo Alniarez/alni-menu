@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8
+
+- TOC update
+
 ## 1.0.7
 
 - Basic and Panel themes fix
