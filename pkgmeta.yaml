@@ -10,7 +10,6 @@ ignore:
   - CHANGELOG.md
   - WHATS_NEW.md
   - pkgmeta.yaml
-  - publish.fish
   - menu.png
   - menu.xcf
 
